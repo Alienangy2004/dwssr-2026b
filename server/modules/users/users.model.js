@@ -5,6 +5,6 @@ const users = [
   { id: 4, name: 'Eber' },
 ];
 
-export default function findAllUsers() {
+export function findAllUsers() {
   return users;
 }

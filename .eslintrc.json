@@ -17,6 +17,9 @@
     "import/extensions": ["error", "ignorePackages", { "js": "always" }],
     "import/no-unresolved": ["error", { "ignore": ["^#"] }],
     "no-underscore-dangle": ["error", { "allow": ["__dirname", "__filename"] }],
-    "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }]
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+    "import/prefer-default-export": "off",
+    "no-restricted-syntax": "off",
+    "no-continue": "off"
   }
 }

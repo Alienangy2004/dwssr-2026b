@@ -23,10 +23,8 @@ import configureHandlebars from './lib/handlebars.js';
 // Importando la configuración de Winston Logger
 import logger from './lib/winston.js';
 
-// Se importan las rutas de la aplicacion
-import {homeRouter, diagRouter} from '#routes/index.js';
-// import indexRouter from '#routes/index.js';
-import usersRouter from '#routes/users.js';
+// Importamos la función para agregar rutas a la aplicación
+import { addRoutes } from '#routes/index.js';
 
 // Recreación de __dirname para ES Modules
 // const debug = createDebug('dwssr-2026b:server');
@@ -71,15 +69,9 @@ if (process.env.NODE_ENV === 'production') {
 logger.debug("🔨Configuración de archivos estáticos");
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
-// Registramos las rutas
-// debug('🖼 Registramos las rutas');
-logger.debug("🖼Registramos las rutas");
-// app.use('/', indexRouter);
-app.use('/', homeRouter);
-if (process.env.NODE_ENV === 'production') {
-app.use('/', diagRouter);
-}
-app.use('/users', usersRouter);
+// Agregamos las rutas utilizando la función addRoutes
+logger.debug('🖼Registramos las rutas');
+addRoutes(app);
 
 // Catch 404 and forward to error handler
 app.use((req, res, next) => {

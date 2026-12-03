@@ -1,39 +1,34 @@
 import logger from '../../lib/winston.js';
 
 export function testLogs(req, res) {
-   logger.error('Mensaje de error');
-   logger.warn('Mensaje de warning');
-   logger.info('Mensaje informativo');
-   logger.http('Mensaje http');
-   logger.debug('Mensaje debug');
+  logger.error('Esto es un mensaje de ERROR - algo falló');
+  logger.warn('Esto es un mensaje de WARN - algo podría estar mal');
+  logger.info('Esto es un mensaje de INFO - operación exitosa');
+  logger.http('Esto es un mensaje de HTTP - petición recibida');
+  logger.debug('Esto es un mensaje de DEBUG - detalle de depuración');
 
-   res.json({
+  res.json({
     message:
       'Logs de prueba generados. Revisa la consola y los archivos en /logs',
-     files: [
-      'logs/app-YYYY-MM-DD.log -> DailyRotateFile (info+warn+error en JSON)',
-      'logs/app-readable.log -> Formato legible (info+warn+error)',
-       'logs/error.log -> Solo errores',
-     ],
-   });
- }
+    archivos: [
+      'logs/app-YYYY-MM-DD.log  → DailyRotateFile (info+warn+error en JSON)',
+      'logs/app-readable.log    → Formato legible (info+warn+error)',
+      'logs/error.log           → Solo errores',
+    ],
+  });
+}
 
-export function testExceptions(req, res) {
-    res.json({
-       message: 'Excepción lanzada. Revisa logs exceptions.log'
-     });
-    
-     // Genera una excepción no capturada después de 100ms
-     setTimeout(() => {
-       throw new Error('Excepción de prueba no capturada');
-     }, 100);
-   }
+export function testException(req, res) {
+  res.json({ message: 'Excepción lanzada. Revisa logs/exceptions.log' });
+  // setTimeout saca el throw fuera del middleware de Express,
+  // convirtiéndolo en una excepción no capturada (uncaughtException)
+  setTimeout(() => {
+    throw new Error('Excepción de prueba no capturada');
+  }, 100);
+}
 
-export function testRejections(req, res) {
-     res.json({
-       message: 'Promesa rechazada. Revisa archivo logs rejections'
-     });
-    
-     // Promesa rechazada manual sin bloque catch
-     Promise.reject(new Error('Promesa rechazada de prueba sin catch'));
-   }
+export function testRejection(req, res) {
+  res.json({ message: 'Promesa rechazada. Revisa logs/rejections.log' });
+  // Promesa rechazada sin .catch() → unhandledRejection
+  Promise.reject(new Error('Promesa rechazada de prueba sin catch'));
+}

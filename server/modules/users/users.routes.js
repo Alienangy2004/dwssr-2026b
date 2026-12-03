@@ -1,12 +1,11 @@
 // Importando modulos express
 import express from 'express';
-
-import getUsers from './users.controller.js';
+import { getUsers } from './users.controller.js';
 
 // Creando un enrutador de express
-const userrouter = express.Router();
+const usersRouter = express.Router();
 
 // Enrutando GET "/users"
-userrouter.get('/', getUsers);
+usersRouter.get('/', getUsers);
 
-export default userrouter;
+export default usersRouter;
