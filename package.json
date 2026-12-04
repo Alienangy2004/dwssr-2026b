@@ -15,6 +15,7 @@
     "lint:back": "eslint \"server/**/*.js\"",
     "lint:front": "eslint \"src/**/*.js\"",
     "lint:fix": "eslint . --fix",
+    "test": "node --test server/tests/routes.test.js",
     "clean:logs": "rimraf logs/*.log"
   },
   "dependencies": {
