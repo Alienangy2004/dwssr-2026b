@@ -17,7 +17,7 @@ export function viteAssets() {
   // obtener modo de ejecucion
   const isDev = process.env.NODE_ENV !== 'production';
   // rescatando la url del servidor de desarrollo
-  const viteDevServer = process.env.VITE_SERVER || 'https://glorious-spork-7v9xxwjgp4543xjp6-5173.app.github.dev';
+  const viteDevServer = process.env.VITE_SERVER || 'http://localhost:5173';
   
   if (isDev) {
     // en desarrollo cargamos los archivos del frontend directamente del servidor de desarrollo de vite

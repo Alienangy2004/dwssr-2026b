@@ -12,7 +12,7 @@ export default function configureHandlebars(app){
   // establecioendo la extencion de los archivos donde las vistas  .hbs
   // estableciendo el layout princiapl en el main
 const exphbs= createHbsEngine({
-  estname: ".hbs",
+  extname: '.hbs',
   defaultLayout: "main",
   // Configura las reglas de comportamiento interno del motor de plantillas durante la ejecución
   runtimeOptions: {
