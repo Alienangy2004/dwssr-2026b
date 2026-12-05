@@ -6,40 +6,52 @@
 @theme {
   --color-primary: #66cc8a;
   --color-primary-content: #22303c;
-  --color-accent: #1f2937;
+  --color-accent: #064e3b;
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f4f6;
+  --color-base-content: #333c4d;
+  --radius-box: 0.75rem;
 }
 
 @layer base {
   body {
-    background-color: #ffffff;
-    color: #333c4d;
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
 }
 
 @layer components {
+  .rounded-box {
+    border-radius: var(--radius-box);
+  }
+
+  /* Navbar */
   .navbar {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     width: 100%;
     min-height: 4rem;
     padding: 0.5rem 1rem;
   }
 
   .navbar-start {
-    width: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: flex-start;
+    gap: 0.25rem;
+    min-width: max-content;
   }
 
   .navbar-end {
-    width: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: flex-end;
+    margin-left: auto;
   }
 
+  /* Botones */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -49,24 +61,31 @@
     border-radius: 0.5rem;
     text-decoration: none;
     cursor: pointer;
+    user-select: none;
     transition: background-color 0.15s ease-in-out;
   }
 
+  .btn-square {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+  }
+
   .btn-ghost {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: transparent;
   }
 
   .btn-ghost:hover {
-    background-color: rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.22);
   }
 
+  /* Menús (horizontal y vertical) */
   .menu {
     display: flex;
     flex-direction: column;
-    flex-wrap: wrap;
     list-style: none;
     margin: 0;
-    padding: 0.25rem;
+    padding: 0.5rem;
     font-size: 0.875rem;
   }
 
@@ -77,20 +96,159 @@
   }
 
   .menu li {
+    position: relative;
     display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-horizontal > li {
+    flex-direction: row;
     align-items: center;
   }
 
-  .menu li > a {
+  .menu li > a,
+  .menu li > [role="button"],
+  .menu li > details > summary {
     display: inline-flex;
     align-items: center;
-    padding: 0.375rem 0.75rem;
+    padding: 0.5rem 0.75rem;
     border-radius: 0.5rem;
     text-decoration: none;
+    cursor: pointer;
+    user-select: none;
     transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
   }
 
-  .menu li > a:hover {
+  .menu li > a:hover,
+  .menu li > [role="button"]:hover,
+  .menu li > details > summary:hover {
     background-color: rgba(0, 0, 0, 0.08);
+  }
+
+  /* Submenús <details> en el drawer móvil */
+  .menu li > details > summary {
+    list-style: none;
+    width: 100%;
+  }
+
+  .menu li > details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu li > details > summary::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-left: auto;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.2s ease;
+  }
+
+  .menu li > details[open] > summary::after {
+    transform: rotate(45deg);
+  }
+
+  .menu li > details > ul {
+    list-style: none;
+    margin: 0.25rem 0 0.25rem 1.25rem;
+    padding: 0 0 0 0.75rem;
+    border-left: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  /* Dropdowns de escritorio */
+  .dropdown {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .dropdown-content {
+    position: absolute;
+    top: 100%;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.25rem) scale(0.97);
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  }
+
+  .dropdown:hover > .dropdown-content,
+  .dropdown:focus-within > .dropdown-content {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  /* Drawer lateral móvil */
+  .drawer {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  .drawer-toggle {
+    position: fixed;
+    height: 0;
+    width: 0;
+    appearance: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .drawer-content {
+    min-width: 0;
+    grid-column-start: 1;
+    grid-row-start: 1;
+  }
+
+  .drawer-side {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    justify-items: start;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .drawer-side > .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+  }
+
+  .drawer-side > *:not(.drawer-overlay) {
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+    transform: translateX(-100%);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .drawer-toggle:checked ~ .drawer-side {
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .drawer-toggle:checked ~ .drawer-side > .drawer-overlay {
+    opacity: 1;
+  }
+
+  .drawer-toggle:checked ~ .drawer-side > *:not(.drawer-overlay) {
+    transform: translateX(0%);
   }
 }

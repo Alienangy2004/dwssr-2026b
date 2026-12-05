@@ -8,27 +8,16 @@
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
   </head>
   <body>
-    <!-- Barra de navegación -->
-    <nav class="navbar bg-primary text-primary-content shadow-md">
-      <div class="navbar-start">
-        <a href="/" class="btn btn-ghost gap-2">
-          <img src="/favicon.ico" alt="Logo" class="h-8 w-8" />
-          <span class="text-xl font-bold tracking-wide">DWSSR</span>
-        </a>
+    <div class="drawer">
+      <input id="mobile-drawer" type="checkbox" class="drawer-toggle" />
+      <div class="drawer-content flex flex-col">
+        {{> _navbar }}
+        <main class="p-8">
+          {{{ body }}}
+        </main>
       </div>
-
-      <div class="navbar-end">
-        <ul class="menu menu-horizontal px-1 gap-1">
-          <li><a href="#" class="hover:text-accent font-medium">Oper 1</a></li>
-          <li><a href="#" class="hover:text-accent font-medium">Oper 2</a></li>
-          <li><a href="#" class="hover:text-accent font-medium">Oper 3</a></li>
-        </ul>
-      </div>
-    </nav>
-
-    <main class="p-8">
-      {{{body}}}
-    </main>
+      {{> _mobNavbar }}
+    </div>
 
     {{{viteAssets}}}
   </body>
